@@ -1,4 +1,5 @@
 .project-workflow-container {
+  scroll-margin-top: 100px;
   margin-top: 16px;
   margin-bottom: 16px;
   background: rgba(255, 255, 255, 0.015);

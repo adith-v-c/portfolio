@@ -1,12 +1,14 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { PROJECT_CATEGORIES, PROJECTS } from '../data/portfolioData'
 import { useReveal } from '../hooks/useReveal'
 import ProjectWorkflow from '../components/ProjectWorkflow'
-import GitHubGraph from '../components/GitHubGraph'
 
-function ProjectCard({ title, desc, tags, color, delay, live, repo, flows, img, idx }) {
+const GitHubGraph = lazy(() => import('../components/GitHubGraph'))
+
+function ProjectCard({ title, desc, tags, color, delay, live, repo, gitdiagram, flows, img, idx }) {
   const [ref, visible] = useReveal(0.05)
   const [hovered, setHovered] = useState(false)
+  const workflowsId = `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-workflows`
   const driftClass = ['drift-card-a', 'drift-card-b', 'drift-card-c', 'drift-card-d'][idx % 4]
   const isEven = idx % 2 === 0
 
@@ -38,7 +40,7 @@ function ProjectCard({ title, desc, tags, color, delay, live, repo, flows, img, 
         <h3>{title}</h3>
         <p>{desc}</p>
 
-        {flows && <ProjectWorkflow flows={flows} accentColor={color} />}
+        {flows && <ProjectWorkflow id={workflowsId} flows={flows} accentColor={color} />}
 
         <div className="tags">
           {tags.map((t) => (
@@ -55,6 +57,20 @@ function ProjectCard({ title, desc, tags, color, delay, live, repo, flows, img, 
             <a href={repo} target="_blank" rel="noopener noreferrer" className="card-btn card-btn-repo">
               GitHub <span className="btn-icon">↗</span>
             </a>
+          )}
+          {gitdiagram && (
+            <a href={gitdiagram} target="_blank" rel="noopener noreferrer" className="card-btn card-btn-gitdiagram">
+              GitDiagram <span className="btn-icon">↗</span>
+            </a>
+          )}
+          {flows?.length > 0 && (
+            <button
+              type="button"
+              className="card-btn card-btn-workflow"
+              onClick={() => document.getElementById(workflowsId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+            >
+              Workflows <span className="btn-icon">↓</span>
+            </button>
           )}
           {(!live || live === '#') && (!repo || repo === '#') && (
             <button type="button" className="card-btn card-btn-plain">
@@ -100,7 +116,9 @@ export default function ProjectsPage() {
         </div>
       </section>
 
-      <GitHubGraph />
+      <Suspense fallback={<div className="section section-alt" aria-busy="true">Loading GitHub activity…</div>}>
+        <GitHubGraph />
+      </Suspense>
     </>
   )
 }

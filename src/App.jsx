@@ -112,19 +112,70 @@ export default function App() {
 
   const [activePage, setActivePage] = useState(getPageFromHash)
   const [menuOpen, setMenuOpen] = useState(false)
-  const [dark, setDark] = useState(true)
+  const [dark, setDark] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [transitionPage, setTransitionPage] = useState(null)
+  const [transitionOutgoingPage, setTransitionOutgoingPage] = useState(null)
+  const [transitionTheme, setTransitionTheme] = useState(null)
+  const [transitionScroll, setTransitionScroll] = useState(0)
+  const activePageRef = useRef(activePage)
+  const pendingPageRef = useRef(activePage)
+  const transitionPhaseRef = useRef(null)
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light')
   }, [dark])
 
+  const beginPageTransition = (page) => {
+    pendingPageRef.current = page
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      activePageRef.current = page
+      transitionPhaseRef.current = null
+      setActivePage(page)
+      setTransitionPage(null)
+      setTransitionOutgoingPage(null)
+      setTransitionScroll(0)
+      setTransitionTheme(null)
+      window.scrollTo({ top: 0, behavior: 'instant' })
+      return
+    }
+
+    if (transitionPhaseRef.current) return
+
+    setTransitionOutgoingPage(activePageRef.current)
+    setTransitionScroll(window.scrollY)
+    setTransitionPage(page)
+    transitionPhaseRef.current = 'crumpling'
+    setTransitionTheme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark')
+    window.scrollTo({ top: 0, behavior: 'instant' })
+    activePageRef.current = page
+    setActivePage(page)
+  }
+
+  const handlePageTransitionEnd = (event) => {
+    if (
+      event.target !== event.currentTarget ||
+      transitionPhaseRef.current !== 'crumpling' ||
+      event.animationName !== 'page-crumple'
+    ) return
+
+    const nextPage = pendingPageRef.current
+    transitionPhaseRef.current = null
+    setTransitionPage(null)
+    setTransitionOutgoingPage(null)
+    setTransitionScroll(0)
+    setTransitionTheme(null)
+    if (nextPage !== activePageRef.current) beginPageTransition(nextPage)
+  }
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 30)
     const onHashChange = () => {
-      setActivePage(getPageFromHash())
+      const nextPage = getPageFromHash()
       setMenuOpen(false)
-      window.scrollTo({ top: 0, behavior: 'instant' })
+      if (nextPage !== activePageRef.current || transitionPhaseRef.current) {
+        beginPageTransition(nextPage)
+      }
     }
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('hashchange', onHashChange)
@@ -136,12 +187,14 @@ export default function App() {
 
   const navigateTo = (page) => {
     const targetHash = `#${page.toLowerCase()}`
+    if (page === activePageRef.current && !transitionPhaseRef.current) {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      return
+    }
     if (window.location.hash !== targetHash) {
       window.location.hash = targetHash
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
     }
-    setActivePage(page)
+    beginPageTransition(page)
     setMenuOpen(false)
   }
 
@@ -149,6 +202,7 @@ export default function App() {
   useParallax(bgRef)
 
   const ActivePageComponent = PAGES[activePage] || HomePage
+  const OutgoingPageComponent = transitionOutgoingPage ? PAGES[transitionOutgoingPage] || HomePage : null
 
   return (
     <div className={`portfolio ${entranceComplete ? 'entry-ready' : ''}`}>
@@ -168,13 +222,43 @@ export default function App() {
         scrolled={scrolled}
         menuOpen={menuOpen}
         onToggleMenu={() => setMenuOpen((m) => !m)}
+        inert={Boolean(transitionPage)}
       />
 
-      <main className="page-view" key={activePage}>
+      {OutgoingPageComponent && transitionTheme && (
+        <div
+          className={`page-crumple page-crumple--${transitionTheme}`}
+          aria-hidden="true"
+          inert
+          style={{ '--page-scroll-offset': `${-transitionScroll}px` }}
+        >
+          <div className="page-crumple__sheet" onAnimationEnd={handlePageTransitionEnd}>
+            <Navbar
+              navLinks={NAV_LINKS}
+              activePage={transitionOutgoingPage}
+              onNavigate={navigateTo}
+              dark={dark}
+              onToggleTheme={() => {}}
+              scrolled={scrolled}
+              menuOpen={false}
+              onToggleMenu={() => {}}
+              inert
+            />
+            <main className="page-view page-crumple__page">
+              <OutgoingPageComponent onNavigate={navigateTo} />
+            </main>
+            <div className="page-crumple__footer">
+              <Footer />
+            </div>
+          </div>
+        </div>
+      )}
+
+      <main className="page-view" key={activePage} inert={Boolean(transitionPage)}>
         <ActivePageComponent onNavigate={navigateTo} />
       </main>
 
-      <Footer />
+      <div inert={Boolean(transitionPage)}><Footer /></div>
     </div>
   )
 }

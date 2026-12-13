@@ -1,9 +1,9 @@
-import habittrackImg from '../assets/habittrack.png'
-import plantgeniusImg from '../assets/plantGeius.png'
-import leavemanagementImg from '../assets/leave management system .png'
-import edunetImg from '../assets/edunet.png'
-import bloggergoImg from '../assets/bloggergo.png'
-import arc01Img from '../assets/image.png'
+import habittrackImg from '../assets/habittrack-pro.webp'
+import plantgeniusImg from '../assets/plantgenius.webp'
+import leavemanagementImg from '../assets/leave-management-system.webp'
+import edunetImg from '../assets/edunet.webp'
+import bloggergoImg from '../assets/bloggergo.webp'
+import arc01Img from '../assets/arc-01.webp'
 
 export const NAV_LINKS = ['Home', 'About', 'Skills', 'Projects', 'Experience', 'Contact']
 
@@ -70,6 +70,7 @@ export const PROJECTS = [
     color: 'var(--primary)',
     live: 'https://arc-01-cloud-architecture-recommendation.onrender.com',
     repo: 'https://github.com/SECE-24-28/arc1-ta-mlops-project',
+    gitdiagram: 'https://gitdiagram.com/SECE-24-28/arc1-ta-mlops-project',
   },
   {
     title: 'HabitTrackPro',
@@ -115,7 +116,8 @@ export const PROJECTS = [
     tags: ['React', 'Node.js', 'MongoDB', 'Express', 'Vite'],
     color: 'var(--secondary)',
     live: 'https://habittrack-front.vercel.app/',
-    repo: 'https://github.com/ADITH6452003/habittrack-front',
+    repo: 'https://github.com/adith-v-c/habittrack-front',
+    gitdiagram: 'https://gitdiagram.com/adith-v-c/habittrack-front',
   },
   {
     title: 'PlantGenius',
@@ -149,7 +151,8 @@ export const PROJECTS = [
     tags: ['Python', 'Flask', 'Random Forest', 'Groq API', 'Leaflet'],
     color: 'var(--primary)',
     live: 'https://random-forest-crop-prediction-tz02.onrender.com',
-    repo: 'https://github.com/ADITH6452003/random-forest-crop-prediction',
+    repo: 'https://github.com/adith-v-c/random-forest-crop-prediction',
+    gitdiagram: 'https://gitdiagram.com/adith-v-c/random-forest-crop-prediction',
   },
   {
     title: 'Leave Management System',
@@ -181,7 +184,8 @@ export const PROJECTS = [
     tags: ['React', 'Node.js', 'MongoDB', 'JWT', 'Express'],
     color: 'var(--secondary)',
     live: 'https://lms-frontend-sable-six.vercel.app/',
-    repo: 'https://github.com/ADITH6452003/LMSFrontend',
+    repo: 'https://github.com/adith-v-c/LMSFrontend',
+    gitdiagram: 'https://gitdiagram.com/adith-v-c/LMSFrontend',
   },
   {
     title: 'EduNet',
@@ -214,7 +218,8 @@ export const PROJECTS = [
     tags: ['React 19', 'Node.js', 'MongoDB', 'JWT', 'Groq AI', 'Tailwind'],
     color: 'var(--primary)',
     live: 'https://edu-net-frontend.vercel.app/',
-    repo: 'https://github.com/ADITH6452003/EduNet-frontend',
+    repo: 'https://github.com/adith-v-c/EduNet-frontend',
+    gitdiagram: 'https://gitdiagram.com/adith-v-c/EduNet-frontend',
   },
   {
     title: 'BloggerGo!',
@@ -237,7 +242,8 @@ export const PROJECTS = [
     tags: ['React 19', 'Node.js', 'MongoDB', 'JWT', 'Express'],
     color: 'var(--secondary)',
     live: 'https://bloggergo-front.vercel.app/',
-    repo: 'https://github.com/ADITH6452003/Bloggergo-front',
+    repo: 'https://github.com/adith-v-c/Bloggergo-front',
+    gitdiagram: 'https://gitdiagram.com/adith-v-c/Bloggergo-front',
   },
 ]
 
@@ -271,5 +277,3 @@ export const EXPERIENCE = [
     color: 'var(--secondary)',
   },
 ]
-
-export const ROLES = ['Frontend Developer', 'ML Developer', 'IoT Engineer', 'React Specialist', 'Problem Solver']

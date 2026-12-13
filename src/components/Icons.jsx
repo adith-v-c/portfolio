@@ -27,14 +27,6 @@ export function MoonIcon({ size = 18 }) {
   )
 }
 
-export function SparklesIcon({ size = 16 }) {
-  return (
-    <svg {...baseProps} width={size} height={size}>
-      <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
-    </svg>
-  )
-}
-
 export function AtomIcon({ size = 16 }) {
   return (
     <svg {...baseProps} width={size} height={size}>
@@ -229,16 +221,6 @@ export function SendIcon({ size = 16 }) {
     <svg {...baseProps} width={size} height={size}>
       <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" />
       <path d="m21.854 2.147-10.94 10.939" />
-    </svg>
-  )
-}
-
-export function DownloadIcon({ size = 16 }) {
-  return (
-    <svg {...baseProps} width={size} height={size}>
-      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-      <polyline points="7 10 12 15 17 10" />
-      <line x1="12" x2="12" y1="15" y2="3" />
     </svg>
   )
 }

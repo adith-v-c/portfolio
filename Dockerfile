@@ -22,7 +22,7 @@ RUN rm -rf /usr/share/nginx/html/*
 # Copy built assets from Stage 1
 COPY --from=builder /app/dist /usr/share/nginx/html
 
-# Optional: custom nginx config for SPA routing (React Router)
+# Hash-based page navigation is served from this static entry point.
 RUN printf 'server {\n\
     listen 80;\n\
     root /usr/share/nginx/html;\n\

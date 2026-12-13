@@ -15,7 +15,7 @@ export default function GitHubGraph() {
   useEffect(() => {
     const controller = new AbortController();
 
-    fetch('https://github-contributions-api.jogruber.de/v4/ADITH6452003', {
+    fetch('https://github-contributions-api.jogruber.de/v4/adith-v-c', {
       signal: controller.signal,
     })
       .then((res) => {
@@ -62,7 +62,7 @@ export default function GitHubGraph() {
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '8px', color: 'var(--text-muted)', textAlign: 'center', fontSize: '0.9rem' }}>
           <span>Unable to load GitHub activity right now.</span>
           <a
-            href="https://github.com/ADITH6452003"
+            href="https://github.com/adith-v-c"
             target="_blank"
             rel="noopener noreferrer"
             style={{ color: strokeColor, fontWeight: 600 }}

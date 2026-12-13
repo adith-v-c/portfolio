@@ -42,7 +42,7 @@ Visitors arrive from resumes, job applications, GitHub links, and professional c
 - GitHub profile and GitHub contribution activity.
 - Machine learning and IoT evidence in existing project and experience copy.
 - Availability-for-hire copy in the existing about page.
-- Portrait at `src/assets/adith.jpeg`.
+- Portrait at `src/assets/adith-v-c.webp`.
 - Resume link is present in the incumbent app only if a valid public resume asset exists; no fabricated document should be added.
 
 ## Product Principles

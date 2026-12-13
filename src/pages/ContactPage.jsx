@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { createElement, useRef, useState } from 'react'
 import emailjs from '@emailjs/browser'
 import { useReveal } from '../hooks/useReveal'
 import {
@@ -20,7 +20,7 @@ const EJS_KEY      = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || '7fXHbrDxnrk4PWb
 const CONTACT_ITEMS = [
   { Icon: MailIcon, label: 'Email', val: 'adithchandrasekar@gmail.com', href: 'mailto:adithchandrasekar@gmail.com' },
   { Icon: BriefcaseIcon, label: 'LinkedIn', val: 'ADITH V C', href: 'https://www.linkedin.com/in/adith-v-c-5ab4a1317/' },
-  { Icon: GithubIcon, label: 'GitHub', val: 'ADITH6452003', href: 'https://github.com/ADITH6452003' },
+  { Icon: GithubIcon, label: 'GitHub', val: 'adith-v-c', href: 'https://github.com/adith-v-c' },
   { Icon: BoxIcon, label: 'Docker Hub', val: 'adithvc', href: 'https://hub.docker.com/u/adithvc' },
   { Icon: MapPinIcon, label: 'Location', val: 'India', href: null },
 ]
@@ -95,12 +95,12 @@ export default function ContactPage() {
                   rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
                   className="contact-card contact-card-link"
                 >
-                  <span className="contact-icon" aria-hidden="true"><Icon size={20} /></span>
+                  <span className="contact-icon" aria-hidden="true">{createElement(Icon, { size: 20 })}</span>
                   <div><strong>{label}</strong><p>{val}</p></div>
                 </a>
               ) : (
                 <div key={label} className="contact-card">
-                  <span className="contact-icon" aria-hidden="true"><Icon size={20} /></span>
+                  <span className="contact-icon" aria-hidden="true">{createElement(Icon, { size: 20 })}</span>
                   <div><strong>{label}</strong><p>{val}</p></div>
                 </div>
               )

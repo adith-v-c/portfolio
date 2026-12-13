@@ -1,16 +1,67 @@
-# React + Vite
+# Adith V C — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio for Adith V C, featuring full-stack, machine-learning, IoT, and cloud projects. The site is a React single-page application built with Vite. Its sections are selected through hash navigation (`#home`, `#projects`, and so on), so each section does not have a separate crawlable URL.
 
-Currently, two official plugins are available:
+## What is included
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Home:** introduction, featured project workflow, and profile links.
+- **About, Skills, Experience:** background and skills sourced from `src/data/portfolioData.js`.
+- **Projects:** project descriptions, live demos, source repositories, GitDiagram links, and workflow diagrams.
+- **Contact:** profile/contact links and an EmailJS contact form.
+- **Shared UI:** responsive navigation, light/dark theme, entrance animation, page transition, footer, and reveal-on-scroll behavior.
+- **GitHub activity:** the chart in `src/components/GitHubGraph.jsx` loads public contribution data from GitHub.
+- **SEO:** canonical URL, search/social metadata, structured data, `public/robots.txt`, `public/sitemap.xml`, and `public/og-card.jpg`.
+- **Standalone prototype:** `entrance-animation/index.html` is a separate static animation demo; it is not part of the Vite app entry point.
 
-## React Compiler
+## Source layout
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Path | Purpose |
+| --- | --- |
+| `src/App.jsx`, `src/App.css` | Hash navigation, shared shell, theme, entrance, and page transition |
+| `src/pages/` | The six portfolio sections |
+| `src/components/` | Navigation, footer, icons, GitHub chart, and project workflow visualization |
+| `src/data/portfolioData.js` | Navigation, skills, project content/links/workflows, and experience content |
+| `src/hooks/useReveal.js` | Shared intersection-observer reveal behavior |
+| `src/assets/` | Optimized WebP profile and project images |
+| `public/` | Static SEO files, favicon, and social preview image |
+| `PRODUCT.md` | Product and design notes |
+| `used-links.txt` | Reference list of project, repository, profile, and service URLs |
+| `Dockerfile` | Multi-stage Vite build served by Nginx |
 
-## Expanding the ESLint configuration
+## Run locally
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Requires Node.js 22 or newer and npm.
+
+```sh
+npm ci
+npm run dev
+```
+
+Available scripts:
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Create the production site in `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | Run ESLint |
+
+## Configuration
+
+The contact form reads these optional Vite variables and currently has public fallback configuration in `src/pages/ContactPage.jsx`:
+
+```dotenv
+VITE_EMAILJS_SERVICE_ID=
+VITE_EMAILJS_TEMPLATE_ID=
+VITE_EMAILJS_PUBLIC_KEY=
+```
+
+Place local values in `.env.local` (do not commit private credentials). Vite variables are included in browser code; only use the EmailJS **public** key here. The GitHub contribution chart uses the public GitHub API and does not require a token.
+
+## Build and deploy
+
+Run `npm run build`, then publish the contents of `dist/` to a static host. The included Dockerfile runs that build and serves `dist/` through Nginx. Configure the hosting provider to serve `index.html` for the site root; portfolio sections use hash fragments, so they do not require server-side route rewrites. Point the custom domain to the deployment and retain the canonical URL configured in `index.html`, `public/robots.txt`, and `public/sitemap.xml`.
+
+## Content and SEO maintenance
+
+Edit project links, descriptions, skills, and experience in `src/data/portfolioData.js`; edit section copy in the corresponding file under `src/pages/`. When the public domain changes, update the canonical URL, absolute Open Graph/Twitter URLs, structured data, `public/robots.txt`, and `public/sitemap.xml` together. Keep social preview artwork at 1200 × 630 pixels and update its alt text if the image changes.

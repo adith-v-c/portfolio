@@ -4,8 +4,10 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#151412" />
+    <meta name="theme-color" content="#f2ecde" />
     <meta name="author" content="Adith V C" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://portfolio.adithvc.online/" />
     <title>Adith V C — ML, IoT &amp; Full-Stack Engineer</title>
     <meta
       name="description"
@@ -20,14 +22,24 @@
       property="og:description"
       content="Real-world systems from ML crop prediction models and IoT farm rovers to full-stack web platforms and cloud IaC."
     />
+    <meta property="og:url" content="https://portfolio.adithvc.online/" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:image" content="https://portfolio.adithvc.online/og-card.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Adith V C — Full-Stack, Machine Learning and IoT Engineer" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://portfolio.adithvc.online/" />
     <meta name="twitter:title" content="Adith V C — ML, IoT &amp; Full-Stack Engineer" />
     <meta
       name="twitter:description"
       content="Real-world systems from ML crop prediction models and IoT farm rovers to full-stack web platforms and cloud IaC."
     />
+    <meta name="twitter:image" content="https://portfolio.adithvc.online/og-card.jpg" />
+    <meta name="twitter:image:alt" content="Adith V C — Full-Stack, Machine Learning and IoT Engineer" />
 
     <!-- Webfonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -37,19 +49,33 @@
       rel="stylesheet"
     />
 
-    <!-- Structured Data -->
+    <!-- Structured data describes the portfolio owner and the canonical website. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Adith V C",
-        "jobTitle": "ML, IoT & Full-Stack Engineer",
-        "email": "mailto:adithchandrasekar@gmail.com",
-        "sameAs": [
-          "https://github.com/ADITH6452003",
-          "https://www.linkedin.com/in/adith-v-c-5ab4a1317/",
-          "https://hub.docker.com/u/adithvc",
-          "https://leetcode.com/u/ADITH_52/"
+        "@graph": [
+          {
+            "@type": "Person",
+            "name": "Adith V C",
+            "url": "https://portfolio.adithvc.online/",
+            "image": "https://portfolio.adithvc.online/og-card.jpg",
+            "jobTitle": "ML, IoT & Full-Stack Engineer",
+            "email": "mailto:adithchandrasekar@gmail.com",
+            "sameAs": [
+              "https://github.com/adith-v-c",
+              "https://www.linkedin.com/in/adith-v-c-5ab4a1317/",
+              "https://hub.docker.com/u/adithvc",
+              "https://leetcode.com/u/ADITH_52/"
+            ],
+            "knowsAbout": ["Full-stack development", "Machine learning", "Internet of Things", "Cloud infrastructure"]
+          },
+          {
+            "@type": "WebSite",
+            "name": "Adith V C — Portfolio",
+            "url": "https://portfolio.adithvc.online/",
+            "inLanguage": "en-IN",
+            "publisher": { "@type": "Person", "name": "Adith V C" }
+          }
         ]
       }
     </script>

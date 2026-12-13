@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import './ProjectWorkflow.css'
 import { AtomIcon, BotIcon, DatabaseIcon, PlugIcon, RadioIcon, SettingsIcon, UserIcon } from './Icons'
 
@@ -12,7 +12,7 @@ const TYPE_CONFIG = {
   external: { label: 'External Service', Icon: RadioIcon, color: 'var(--flow-external)' },
 }
 
-export default function ProjectWorkflow({ flows, accentColor }) {
+export default function ProjectWorkflow({ id, flows, accentColor }) {
   const [activeTab, setActiveTab] = useState(0)
 
   if (!flows || flows.length === 0) return null
@@ -20,7 +20,7 @@ export default function ProjectWorkflow({ flows, accentColor }) {
   const currentFlow = flows[activeTab] || flows[0]
 
   return (
-    <div className="project-workflow-container" style={{ '--project-accent': accentColor }}>
+    <div id={id} className="project-workflow-container" style={{ '--project-accent': accentColor }}>
       {flows.length > 1 && (
         <div className="flow-tabs">
           {flows.map((flow, idx) => (

@@ -1,5 +1,5 @@
 const SOCIAL_LINKS = [
-  { label: 'GitHub', href: 'https://github.com/ADITH6452003' },
+  { label: 'GitHub', href: 'https://github.com/adith-v-c' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/adith-v-c-5ab4a1317/' },
   { label: 'Docker Hub', href: 'https://hub.docker.com/u/adithvc' },
   { label: 'LeetCode', href: 'https://leetcode.com/u/ADITH_52/' },

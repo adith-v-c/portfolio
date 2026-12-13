@@ -10,20 +10,28 @@ https://bloggergo-front.vercel.app/
 
 ## Project Repositories
 https://github.com/SECE-24-28/arc1-ta-mlops-project
-https://github.com/ADITH6452003/habittrack-front
-https://github.com/ADITH6452003/random-forest-crop-prediction
-https://github.com/ADITH6452003/LMSFrontend
-https://github.com/ADITH6452003/EduNet-frontend
-https://github.com/ADITH6452003/Bloggergo-front
+https://github.com/adith-v-c/habittrack-front
+https://github.com/adith-v-c/random-forest-crop-prediction
+https://github.com/adith-v-c/LMSFrontend
+https://github.com/adith-v-c/EduNet-frontend
+https://github.com/adith-v-c/Bloggergo-front
+
+## Project Diagrams
+https://gitdiagram.com/SECE-24-28/arc1-ta-mlops-project
+https://gitdiagram.com/adith-v-c/habittrack-front
+https://gitdiagram.com/adith-v-c/random-forest-crop-prediction
+https://gitdiagram.com/adith-v-c/LMSFrontend
+https://gitdiagram.com/adith-v-c/EduNet-frontend
+https://gitdiagram.com/adith-v-c/Bloggergo-front
 
 ## Social and Professional Profiles
-https://github.com/ADITH6452003
+https://github.com/adith-v-c
 https://www.linkedin.com/in/adith-v-c-5ab4a1317/
 https://hub.docker.com/u/adithvc
 https://leetcode.com/u/ADITH_52/
 
 ## API
-https://github-contributions-api.jogruber.de/v4/ADITH6452003
+https://github-contributions-api.jogruber.de/v4/adith-v-c
 
 ## Contact
 mailto:adithchandrasekar@gmail.com

@@ -9,9 +9,10 @@ export default function Navbar({
   scrolled,
   menuOpen,
   onToggleMenu,
+  inert,
 }) {
   return (
-    <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
+    <nav className={`navbar ${scrolled ? 'scrolled' : ''}`} inert={inert}>
       <button type="button" className="nav-logo" onClick={() => onNavigate('Home')}>
         Adith V C<span>.com</span>
       </button>
