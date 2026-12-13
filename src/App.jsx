@@ -1,14 +1,16 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import './App.css'
-import { NAV_LINKS } from './data/portfolioData'
+import { NAV_LINKS, PROJECTS } from './data/portfolioData'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import HomePage from './pages/HomePage'
 import AboutPage from './pages/AboutPage'
+import ActivityPage from './pages/ActivityPage'
 import SkillsPage from './pages/SkillsPage'
 import ProjectsPage from './pages/ProjectsPage'
 import ExperiencePage from './pages/ExperiencePage'
 import ContactPage from './pages/ContactPage'
+import ProjectDetailPage from './pages/ProjectDetailPage'
 
 function useParallax(targetRef) {
   useEffect(() => {
@@ -78,7 +80,14 @@ function EntranceAnimation({ onComplete }) {
   )
 }
 
+function getProjectSlugFromPathname() {
+  const match = window.location.pathname.match(/^\/projects\/([^/]+)\/?$/)
+  const slug = match ? decodeURIComponent(match[1]) : null
+  return PROJECTS.some((project) => project.slug === slug) ? slug : null
+}
+
 function getPageFromHash() {
+  if (getProjectSlugFromPathname()) return 'Projects'
   const hash = window.location.hash.replace('#', '').toLowerCase()
   const matched = NAV_LINKS.find((link) => link.toLowerCase() === hash)
   return matched || 'Home'
@@ -87,6 +96,7 @@ function getPageFromHash() {
 const PAGES = {
   Home: HomePage,
   About: AboutPage,
+  Activity: ActivityPage,
   Skills: SkillsPage,
   Projects: ProjectsPage,
   Experience: ExperiencePage,
@@ -111,6 +121,7 @@ export default function App() {
   }
 
   const [activePage, setActivePage] = useState(getPageFromHash)
+  const [projectSlug, setProjectSlug] = useState(getProjectSlugFromPathname)
   const [menuOpen, setMenuOpen] = useState(false)
   const [dark, setDark] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -118,7 +129,9 @@ export default function App() {
   const [transitionOutgoingPage, setTransitionOutgoingPage] = useState(null)
   const [transitionTheme, setTransitionTheme] = useState(null)
   const [transitionScroll, setTransitionScroll] = useState(0)
+  const [transitionOutgoingProjectSlug, setTransitionOutgoingProjectSlug] = useState(null)
   const activePageRef = useRef(activePage)
+  const projectSlugRef = useRef(projectSlug)
   const pendingPageRef = useRef(activePage)
   const transitionPhaseRef = useRef(null)
 
@@ -126,10 +139,12 @@ export default function App() {
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light')
   }, [dark])
 
-  const beginPageTransition = (page) => {
+  const beginPageTransition = (page, nextProjectSlug = null) => {
     pendingPageRef.current = page
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       activePageRef.current = page
+      projectSlugRef.current = nextProjectSlug
+      setProjectSlug(nextProjectSlug)
       transitionPhaseRef.current = null
       setActivePage(page)
       setTransitionPage(null)
@@ -143,12 +158,15 @@ export default function App() {
     if (transitionPhaseRef.current) return
 
     setTransitionOutgoingPage(activePageRef.current)
+    setTransitionOutgoingProjectSlug(projectSlugRef.current)
     setTransitionScroll(window.scrollY)
     setTransitionPage(page)
     transitionPhaseRef.current = 'crumpling'
     setTransitionTheme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark')
     window.scrollTo({ top: 0, behavior: 'instant' })
     activePageRef.current = page
+    projectSlugRef.current = nextProjectSlug
+    setProjectSlug(nextProjectSlug)
     setActivePage(page)
   }
 
@@ -165,6 +183,7 @@ export default function App() {
     setTransitionOutgoingPage(null)
     setTransitionScroll(0)
     setTransitionTheme(null)
+    setTransitionOutgoingProjectSlug(null)
     if (nextPage !== activePageRef.current) beginPageTransition(nextPage)
   }
 
@@ -174,35 +193,71 @@ export default function App() {
       const nextPage = getPageFromHash()
       setMenuOpen(false)
       if (nextPage !== activePageRef.current || transitionPhaseRef.current) {
-        beginPageTransition(nextPage)
+        beginPageTransition(nextPage, null)
+      }
+    }
+    const onPopState = () => {
+      const nextSlug = getProjectSlugFromPathname()
+      const nextPage = nextSlug ? 'Projects' : getPageFromHash()
+      setMenuOpen(false)
+      if (nextPage === 'Projects' && activePageRef.current === 'Projects' && nextSlug !== projectSlugRef.current && !transitionPhaseRef.current) {
+        projectSlugRef.current = nextSlug
+        setProjectSlug(nextSlug)
+        return
+      }
+      if (nextPage !== activePageRef.current || nextSlug !== projectSlugRef.current || transitionPhaseRef.current) {
+        beginPageTransition(nextPage, nextSlug)
       }
     }
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('hashchange', onHashChange)
+    window.addEventListener('popstate', onPopState)
     return () => {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('hashchange', onHashChange)
+      window.removeEventListener('popstate', onPopState)
     }
   }, [])
 
   const navigateTo = (page) => {
     const targetHash = `#${page.toLowerCase()}`
-    if (page === activePageRef.current && !transitionPhaseRef.current) {
+    if (page === activePageRef.current && !projectSlugRef.current && !transitionPhaseRef.current) {
       window.scrollTo({ top: 0, behavior: 'smooth' })
       return
     }
-    if (window.location.hash !== targetHash) {
+    if (window.location.pathname !== '/' && window.location.pathname !== '/index.html') {
+      window.history.pushState({}, '', `/${targetHash}`)
+    } else if (window.location.hash !== targetHash) {
       window.location.hash = targetHash
     }
-    beginPageTransition(page)
+    beginPageTransition(page, null)
     setMenuOpen(false)
   }
+
+  const navigateToProject = (slug) => {
+    if (projectSlugRef.current === slug) {
+      return
+    }
+    window.history.pushState({}, '', `/projects/${slug}`)
+    projectSlugRef.current = slug
+    setProjectSlug(slug)
+    setMenuOpen(false)
+  }
+
+  const closeProject = useCallback(() => {
+    window.history.replaceState({}, '', '/#projects')
+    projectSlugRef.current = null
+    setProjectSlug(null)
+    requestAnimationFrame(() => document.querySelector('.project-card-open[href^="/projects/"]')?.focus())
+  }, [])
 
   const bgRef = useRef(null)
   useParallax(bgRef)
 
   const ActivePageComponent = PAGES[activePage] || HomePage
   const OutgoingPageComponent = transitionOutgoingPage ? PAGES[transitionOutgoingPage] || HomePage : null
+  const currentProject = PROJECTS.find((project) => project.slug === projectSlug)
+  const outgoingProject = PROJECTS.find((project) => project.slug === transitionOutgoingProjectSlug)
 
   return (
     <div className={`portfolio ${entranceComplete ? 'entry-ready' : ''}`}>
@@ -222,7 +277,7 @@ export default function App() {
         scrolled={scrolled}
         menuOpen={menuOpen}
         onToggleMenu={() => setMenuOpen((m) => !m)}
-        inert={Boolean(transitionPage)}
+        inert={Boolean(transitionPage) || Boolean(projectSlug)}
       />
 
       {OutgoingPageComponent && transitionTheme && (
@@ -245,7 +300,11 @@ export default function App() {
               inert
             />
             <main className="page-view page-crumple__page">
-              <OutgoingPageComponent onNavigate={navigateTo} />
+              {outgoingProject ? (
+                <ProjectDetailPage project={outgoingProject} index={PROJECTS.indexOf(outgoingProject) + 1} onBack={() => {}} />
+              ) : (
+                <OutgoingPageComponent onNavigate={navigateTo} onOpenProject={navigateToProject} />
+              )}
             </main>
             <div className="page-crumple__footer">
               <Footer />
@@ -254,11 +313,13 @@ export default function App() {
         </div>
       )}
 
-      <main className="page-view" key={activePage} inert={Boolean(transitionPage)}>
-        <ActivePageComponent onNavigate={navigateTo} />
+      <main className="page-view" key={activePage} inert={Boolean(transitionPage) || Boolean(projectSlug)}>
+        <ActivePageComponent onNavigate={navigateTo} onOpenProject={navigateToProject} />
       </main>
 
-      <div inert={Boolean(transitionPage)}><Footer /></div>
+      {currentProject && <ProjectDetailPage project={currentProject} index={PROJECTS.indexOf(currentProject) + 1} onBack={closeProject} />}
+
+      <div inert={Boolean(transitionPage) || Boolean(projectSlug)}><Footer /></div>
     </div>
   )
 }

@@ -5,7 +5,7 @@ import edunetImg from '../assets/edunet.webp'
 import bloggergoImg from '../assets/bloggergo.webp'
 import arc01Img from '../assets/arc-01.webp'
 
-export const NAV_LINKS = ['Home', 'About', 'Skills', 'Projects', 'Experience', 'Contact']
+export const NAV_LINKS = ['Home', 'About', 'Activity', 'Skills', 'Projects', 'Experience', 'Contact']
 
 export const SKILLS = [
   { name: 'React / Vite',      level: 90, icon: 'atom' },
@@ -33,8 +33,10 @@ export const PROJECT_CATEGORIES = ['All', 'AI / ML', 'Full-Stack', 'Cloud / DevO
 export const PROJECTS = [
   {
     title: 'Arc-01',
+    slug: 'arc-01',
     categories: ['Cloud / DevOps', 'AI / ML'],
-    desc: 'An autonomous cloud architecture designer and deployment engine that synthesizes Terraform HCL from natural language, verifies security guardrails, and deploys multi-cloud infrastructure with self-healing fallback support.',
+    desc: 'Turn a plain-language idea into a guarded cloud blueprint—and see what happens when the first plan needs a way back.',
+    overview: 'Arc-01 turns natural-language infrastructure requests into Terraform plans, checks them against security guardrails, and supports deployment across cloud providers. It also includes fallback blueprint generation for service or model failures.',
     img: arc01Img,
     flows: [
       {
@@ -74,8 +76,10 @@ export const PROJECTS = [
   },
   {
     title: 'HabitTrackPro',
+    slug: 'habittrackpro',
     categories: ['Full-Stack'],
-    desc: 'Monthly habit tracker with calendar grid, daily check-offs, and progress tracking. Auto-syncs to MongoDB Atlas.',
+    desc: 'A daily streak becomes more interesting when friends can hold each other to it. See what happens when a promise is put to the test.',
+    overview: 'HabitTrackPro combines monthly habit tracking with account-based data sync, progress analytics, and social contracts. Users record habits, review stats, and set commitments that are checked on a scheduled basis.',
     img: habittrackImg,
     flows: [
       {
@@ -121,8 +125,10 @@ export const PROJECTS = [
   },
   {
     title: 'PlantGenius',
+    slug: 'plantgenius',
     categories: ['AI / ML', 'Full-Stack'],
-    desc: 'Random Forest crop recommendation using soil, weather, and NPK inputs. Includes live location map and Groq AI chatbot.',
+    desc: 'A crop recommendation starts with the conditions in the field. Follow the clues from local weather to a more informed planting choice.',
+    overview: 'PlantGenius combines soil and weather inputs with a Random Forest crop recommendation model. The project also includes a live location map and an AI chat experience for crop questions and market context.',
     img: plantgeniusImg,
     flows: [
       {
@@ -156,8 +162,10 @@ export const PROJECTS = [
   },
   {
     title: 'Leave Management System',
+    slug: 'leave-management-system',
     categories: ['Full-Stack'],
-    desc: 'Role-based leave workflow — Staff apply, HODs review, Principal approves. JWT auth with React + Node.js + MongoDB.',
+    desc: 'One leave request. A chain of decisions. Trace how a simple form moves through an institution before it reaches an answer.',
+    overview: 'A role-based leave approval system for staff, department heads, principals, and students. JWT-authenticated requests move through the appropriate review hierarchy, with status updates stored and reflected in the interface.',
     img: leavemanagementImg,
     flows: [
       {
@@ -189,8 +197,10 @@ export const PROJECTS = [
   },
   {
     title: 'EduNet',
+    slug: 'edunet',
     categories: ['Full-Stack', 'AI / ML'],
-    desc: 'Google Classroom clone — teachers manage classrooms, students access assignments. Role-based access with Groq AI chatbot.',
+    desc: 'A classroom has two sides to every assignment. Step inside a shared learning space with a helpful voice built into the journey.',
+    overview: 'EduNet is a classroom platform where teachers manage classes and students access assignments. It uses role-based access and includes an AI advisor for assignment-related questions.',
     img: edunetImg,
     flows: [
       {
@@ -223,8 +233,10 @@ export const PROJECTS = [
   },
   {
     title: 'BloggerGo!',
+    slug: 'bloggergo',
     categories: ['Full-Stack'],
-    desc: 'Full-stack blogging platform with JWT auth, CRUD blogs, author search, and top authors leaderboard.',
+    desc: 'Stories are only part of the picture. Find a writer, follow the conversation, and see whose words keep bringing readers back.',
+    overview: 'BloggerGo is a full-stack blogging platform with authenticated blog creation and editing, author search, and a leaderboard highlighting active writers.',
     img: bloggergoImg,
     flows: [
       {

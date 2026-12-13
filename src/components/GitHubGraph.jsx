@@ -56,23 +56,9 @@ export default function GitHubGraph() {
     return () => controller.abort();
   }, [currentYear, lastYear]);
 
-  const renderChartBody = (yearKey, strokeColor, gradientId) => {
-    if (status === 'error') {
-      return (
-        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '8px', color: 'var(--text-muted)', textAlign: 'center', fontSize: '0.9rem' }}>
-          <span>Unable to load GitHub activity right now.</span>
-          <a
-            href="https://github.com/adith-v-c"
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ color: strokeColor, fontWeight: 600 }}
-          >
-            View profile on GitHub ↗
-          </a>
-        </div>
-      );
-    }
+  if (status === 'error') return null
 
+  const renderChartBody = (yearKey, strokeColor, gradientId) => {
     if (!visible || status === 'loading' || data.length === 0) {
       return (
         <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-muted)' }}>

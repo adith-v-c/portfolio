@@ -1,52 +1,38 @@
-import { lazy, Suspense, useState } from 'react'
+import { useState } from 'react'
 import { PROJECT_CATEGORIES, PROJECTS } from '../data/portfolioData'
 import { useReveal } from '../hooks/useReveal'
-import ProjectWorkflow from '../components/ProjectWorkflow'
 
-const GitHubGraph = lazy(() => import('../components/GitHubGraph'))
-
-function ProjectCard({ title, desc, tags, color, delay, live, repo, gitdiagram, flows, img, idx }) {
+function ProjectCard({ title, slug, desc, color, delay, live, repo, gitdiagram, idx, onOpenProject }) {
   const [ref, visible] = useReveal(0.05)
   const [hovered, setHovered] = useState(false)
-  const workflowsId = `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-workflows`
   const driftClass = ['drift-card-a', 'drift-card-b', 'drift-card-c', 'drift-card-d'][idx % 4]
-  const isEven = idx % 2 === 0
-
   return (
     <div
       ref={ref}
-      className={`project-card ${visible ? 'revealed' : ''} ${hovered ? '' : driftClass} ${isEven ? 'row-normal' : 'row-reversed'}`}
+      className={`project-card ${visible ? 'revealed' : ''} ${hovered ? '' : driftClass}`}
       style={{ '--delay': `${delay}ms`, '--accent': color }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
+      <a
+        href={`/projects/${slug}`}
+        className="project-card-open"
+        aria-label={`Open ${title} project details`}
+        onClick={(event) => {
+          if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+            event.preventDefault()
+            onOpenProject(slug)
+          }
+        }}
+      />
       <div className="card-glow" />
       <div className="card-accent-bar" style={{ background: color }} />
 
-      <div className="project-card-image-col">
-        <div className="project-img-wrapper">
-          <img
-            src={img}
-            alt={`${title} project preview`}
-            className="project-card-img"
-            loading="lazy"
-            decoding="async"
-          />
-          <div className="project-img-glow" style={{ background: color }} />
-        </div>
-      </div>
-
       <div className="project-card-info-col">
         <h3>{title}</h3>
-        <p>{desc}</p>
+        <p className="project-teaser">{desc}</p>
 
-        {flows && <ProjectWorkflow id={workflowsId} flows={flows} accentColor={color} />}
-
-        <div className="tags">
-          {tags.map((t) => (
-            <span key={t} className="tag">{t}</span>
-          ))}
-        </div>
+        <p className="project-action-hint">Select a card to explore its workflow and activity <span aria-hidden="true">↗</span></p>
         <div className="card-links">
           {live && live !== '#' && (
             <a href={live} target="_blank" rel="noopener noreferrer" className="card-btn card-btn-live">
@@ -63,15 +49,6 @@ function ProjectCard({ title, desc, tags, color, delay, live, repo, gitdiagram, 
               GitDiagram <span className="btn-icon">↗</span>
             </a>
           )}
-          {flows?.length > 0 && (
-            <button
-              type="button"
-              className="card-btn card-btn-workflow"
-              onClick={() => document.getElementById(workflowsId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-            >
-              Workflows <span className="btn-icon">↓</span>
-            </button>
-          )}
           {(!live || live === '#') && (!repo || repo === '#') && (
             <button type="button" className="card-btn card-btn-plain">
               View Project <span className="btn-icon">→</span>
@@ -83,12 +60,11 @@ function ProjectCard({ title, desc, tags, color, delay, live, repo, gitdiagram, 
   )
 }
 
-export default function ProjectsPage() {
+export default function ProjectsPage({ onOpenProject }) {
   const [projectFilter, setProjectFilter] = useState('All')
 
   return (
-    <>
-      <section id="projects" className="section page-section">
+    <section id="projects" className="section page-section">
         <div className="section-header">
           <span className="section-label">My Work</span>
           <h2 className="section-title">Featured <span className="gradient-text">Projects</span></h2>
@@ -111,14 +87,9 @@ export default function ProjectsPage() {
           {PROJECTS
             .filter((p) => projectFilter === 'All' || p.categories.includes(projectFilter))
             .map((p, i) => (
-              <ProjectCard key={p.title} {...p} idx={i} delay={i * 100} />
+              <ProjectCard key={p.title} {...p} idx={i} delay={i * 100} onOpenProject={onOpenProject} />
             ))}
         </div>
-      </section>
-
-      <Suspense fallback={<div className="section section-alt" aria-busy="true">Loading GitHub activity…</div>}>
-        <GitHubGraph />
-      </Suspense>
-    </>
+    </section>
   )
 }

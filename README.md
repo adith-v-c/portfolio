@@ -5,8 +5,8 @@ Personal portfolio for Adith V C, featuring full-stack, machine-learning, IoT, a
 ## What is included
 
 - **Home:** introduction, featured project workflow, and profile links.
-- **About, Skills, Experience:** background and skills sourced from `src/data/portfolioData.js`.
-- **Projects:** project descriptions, live demos, source repositories, GitDiagram links, and workflow diagrams.
+- **About, Activity, Skills, Experience:** profile information, public GitHub repositories/events, LeetCode stats, Docker Hub images, linked domains/deployments, and skills sourced from `src/data/portfolioData.js`. Activity metrics load from public profile endpoints; third-party stats are omitted when no data is returned.
+- **Projects:** each teaser card opens a centered detail modal at a direct `/projects/<slug>` URL. The modal includes a small preview, project overview, technology tags, live/source/GitDiagram links, workflow diagrams, and recent repository commits when available.
 - **Contact:** profile/contact links and an EmailJS contact form.
 - **Shared UI:** responsive navigation, light/dark theme, entrance animation, page transition, footer, and reveal-on-scroll behavior.
 - **GitHub activity:** the chart in `src/components/GitHubGraph.jsx` loads public contribution data from GitHub.
@@ -18,11 +18,11 @@ Personal portfolio for Adith V C, featuring full-stack, machine-learning, IoT, a
 | Path | Purpose |
 | --- | --- |
 | `src/App.jsx`, `src/App.css` | Hash navigation, shared shell, theme, entrance, and page transition |
-| `src/pages/` | The six portfolio sections |
+| `src/pages/` | The portfolio sections and individual project detail page |
 | `src/components/` | Navigation, footer, icons, GitHub chart, and project workflow visualization |
 | `src/data/portfolioData.js` | Navigation, skills, project content/links/workflows, and experience content |
 | `src/hooks/useReveal.js` | Shared intersection-observer reveal behavior |
-| `src/assets/` | Optimized WebP profile and project images |
+| `src/assets/` | Optimized WebP profile and project images (project images are kept for future use) |
 | `public/` | Static SEO files, favicon, and social preview image |
 | `PRODUCT.md` | Product and design notes |
 | `used-links.txt` | Reference list of project, repository, profile, and service URLs |
@@ -60,7 +60,7 @@ Place local values in `.env.local` (do not commit private credentials). Vite var
 
 ## Build and deploy
 
-Run `npm run build`, then publish the contents of `dist/` to a static host. The included Dockerfile runs that build and serves `dist/` through Nginx. Configure the hosting provider to serve `index.html` for the site root; portfolio sections use hash fragments, so they do not require server-side route rewrites. Point the custom domain to the deployment and retain the canonical URL configured in `index.html`, `public/robots.txt`, and `public/sitemap.xml`.
+Run `npm run build`, then publish the contents of `dist/` to a static host. The included Dockerfile runs that build and serves `dist/` through Nginx. The six detail pages use `/projects/<slug>` paths and need a static-host fallback to `index.html`; rewrite configuration is included for Vercel and Netlify, and the Docker Nginx config already provides a fallback. Portfolio section navigation uses hash fragments. Point the custom domain to the deployment and retain the canonical URLs configured in `index.html`, `public/robots.txt`, and `public/sitemap.xml`.
 
 ## Content and SEO maintenance
 
